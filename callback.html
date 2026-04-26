@@ -1,0 +1,21 @@
+<!-- awo-policy/callback.html -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>awo - OAuth callback</title>
+</head>
+<body style="font-family:system-ui;max-width:480px;margin:4rem auto;padding:0 1rem;">
+  <h1>連携を続行しています…</h1>
+  <p>自動的に Hayas. に戻ります。戻らない場合は
+    <a id="manual" href="#">こちら</a> をクリック。</p>
+  <script>
+    (function () {
+      var qs = window.location.search;
+      var target = 'http://localhost:8790/auth/tiktok/callback' + qs;
+      document.getElementById('manual').href = target;
+      window.location.replace(target);
+    })();
+  </script>
+</body>
+</html>
