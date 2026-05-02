@@ -12,7 +12,12 @@
   <script>
     (function () {
       var qs = window.location.search;
-      var target = 'http://localhost:8790/auth/tiktok/callback' + qs;
+      var sp = new URLSearchParams(qs);
+      var state = sp.get('state') || '';
+      var isVg = state.indexOf('vg:') === 0;
+      var port = isVg ? 3000 : 8790;
+      var path = isVg ? '/api/tiktok/auth/callback' : '/auth/tiktok/callback';
+      var target = 'http://localhost:' + port + path + qs;
       document.getElementById('manual').href = target;
       window.location.replace(target);
     })();
